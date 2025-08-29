@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Envelope Interativo</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Fonte manuscrita do Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="heartCanvas"></canvas>
+
+  <!-- Área para upload, download e prévia da imagem -->
+  <div class="controls">
+    <input type="file" id="imageUpload" accept="image/*">
+    <button id="loadImageBtn">Carregar Imagem</button>
+    <button id="downloadBtn">Baixar HTML Offline</button>
+    <div class="image-preview">
+      <p>Prévia da imagem que aparecerá no envelope:</p>
+      <img id="previewImage" alt="Prévia da imagem selecionada">
+    </div>
+  </div>
+
+  <div class="envelope-container" id="envelope">
+    <div class="envelope">
+      <div class="flap"></div>
+      <div class="letter">
+        <div class="content">
+          <img id="customImage" alt="Foto personalizada">
+          <p>
+     Acordei com sono e café sem açúcar,  
+     mas lembrei do teu riso — ficou tudo mais justo.  
+     A fila do banco me parecia tortura,  
+     mas pensei no teu abraço e passou a fissura.  
+     Queimar o arroz é meu dom escondido,  
+     mas contigo até miojo tem gosto querido.  
+     O Wi-Fi cai, a TV trava, o chuveiro esquenta e esfria,  
+     mas se tu tá do lado, até vira poesia.  
+     E quando a roupa some no varal voador,  
+     ou quando a pizza chega fria do entregador,  
+     eu rio sozinho, achando até bonito,  
+     porque viver contigo é meu caos favorito.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

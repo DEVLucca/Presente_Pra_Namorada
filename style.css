@@ -1,0 +1,201 @@
+/* ===== BODY E CANVAS ===== */
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: black;
+}
+
+#heartCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* ===== ENVELOPE ===== */
+.envelope-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 120px;
+  height: 80px;
+  cursor: pointer;
+  z-index: 5;
+  transition: all 0.8s ease;
+}
+
+.envelope {
+  width: 100%;
+  height: 100%;
+  background: #ca1b64;
+  position: relative;
+  border-radius: 5px;
+  overflow: hidden;
+  transition: all 0.8s ease;
+  box-shadow: 0 0 10px rgba(173, 13, 160, 0.6);
+  transform-style: preserve-3d;
+}
+
+.envelope .flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-bottom: 40px solid #f14ed6;
+  transform-origin: top;
+  transition: transform 0.8s ease;
+  z-index: 2;
+}
+
+/* ===== CARTA ===== */
+.envelope .letter {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%; 
+  background: #f14ed6;
+  transition: top 0.8s ease;
+  overflow-y: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.envelope .letter .content {
+  display: flex;
+  flex-direction: row; /* imagem à esquerda, texto à direita */
+  gap: 20px;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/* ===== IMAGEM ===== */
+.envelope .letter img {
+  max-width: 35%;  /* ocupa menos espaço, deixando mais área para o texto */
+  max-height: 60vh;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(243, 7, 125, 0.6);
+  flex-shrink: 0;
+  display: none; /* Esconde a imagem até que uma seja carregada */
+}
+
+.envelope .letter img[src] {
+  display: block; /* Mostra a imagem apenas se tiver um src definido */
+}
+
+/* ===== POEMA ===== */
+.envelope .letter p {
+  flex: 1; /* ocupa o espaço restante ao lado da imagem */
+  font-size: 22px;
+  line-height: 1.8;
+  text-align: left;
+  white-space: pre-line;
+  font-family: 'Dancing Script', cursive;
+  background: rgba(248, 56, 232, 0.226);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(250, 23, 137, 0.4);
+  border: 1px solid rgba(243, 7, 125, 0.3);
+  animation: fadeInText 2s ease-in-out;
+  overflow-y: auto;
+}
+
+/* ===== ANIMAÇÃO DO TEXTO ===== */
+@keyframes fadeInText {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== QUANDO ABERTO ===== */
+.envelope.open {
+  width: 80vw;
+  height: 80vh;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  box-shadow: 0 0 25px rgba(245, 59, 214, 0.9);
+  border-radius: 10px;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+  top: 0; 
+}
+
+/* ===== ESTILIZANDO A BARRA DE ROLAGEM ===== */
+.envelope .letter::-webkit-scrollbar {
+  width: 10px;
+}
+
+.envelope .letter::-webkit-scrollbar-track {
+  background: rgba(241, 78, 214, 0.2);
+  border-radius: 10px;
+}
+
+.envelope .letter::-webkit-scrollbar-thumb {
+  background: #f14ed6;
+  border-radius: 10px;
+}
+
+.envelope .letter::-webkit-scrollbar-thumb:hover {
+  background: #ca1b64;
+}
+
+/* ===== CONTROLES DE UPLOAD, DOWNLOAD E PRÉVIA ===== */
+.controls {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.controls input,
+.controls button {
+  padding: 10px;
+  background: #ca1b64;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #f14ed6;
+}
+
+.controls .image-preview {
+  margin-top: 10px;
+}
+
+.controls .image-preview p {
+  color: white;
+  font-family: 'Dancing Script', cursive;
+  font-size: 16px;
+  margin: 0 0 5px 0;
+}
+
+.controls .image-preview img {
+  max-width: 150px;
+  max-height: 100px;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(243, 7, 125, 0.6);
+  display: none; /* Esconde a prévia até que uma imagem seja carregada */
+}
+
+.controls .image-preview img[src] {
+  display: block; /* Mostra a prévia apenas se tiver um src definido */
+}
